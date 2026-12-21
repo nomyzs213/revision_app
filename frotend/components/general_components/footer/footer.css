@@ -1,0 +1,12 @@
+.footer-text{
+    color: #535b78;
+    text-align: center;
+}
+footer{
+    height: 15vh;
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

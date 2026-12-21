@@ -37,7 +37,7 @@ const MobileMenu = ({isMobile, loggedIn}) => {
     }
     return (
         <>
-            <li>INF 0.3</li>
+            <li>INF-03</li>
             <li
                 onClick={() => setMenuOpened(!menuOpened)}
                 onMouseOver={() => setMenuOpened(true)}
@@ -56,7 +56,7 @@ const MobileMenu = ({isMobile, loggedIn}) => {
 
 const MenuItems = ({isMobile, loggedIn}) => {
     return (
-        <div className={isMobile ? "desktop-items" : "mobile-items"}>
+        <div className={isMobile ? "mobile-items" : "desktop-item"}>
             {/* tu moze jescze ikonki przed nazwami dla mobili , fajnie sie wypelni */}
             <a href={"/pages/home.html"} className={isMobile ? "mobile-item" : "desktop-item"}>home</a>
             <a href={"/pages/dashboard.html"} className={isMobile ? "mobile-item" : "desktop-item"}>dashboard</a>
