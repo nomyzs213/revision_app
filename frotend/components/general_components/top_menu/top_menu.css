@@ -1,0 +1,46 @@
+.top-menu{
+    position: fixed;
+    z-index: 40; /* wysoki index by nic go nie zaslanialo */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 15vh;
+    width: 100%;
+    font-size: 2rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    list-style-type: none;
+    background-color: #FFFFFF;
+}
+
+#inf03{
+    color: black;
+}
+.desktop-item{
+    color: #4B586D;
+}
+
+.desktop-item:hover{
+    color: #244FC4;
+    text-decoration: underline;
+    text-decoration-color: #244FC4;
+}
+
+.desktop-items{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-items{
+    position: fixed;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,69 @@
+import {useState} from "react";
+import { useMediaQuery } from "@uidotdev/usehooks";
+import "./top_menu.css";
+
+const TopMenu = () => {
+    //temp zmienna poki nie ma api pozniej dane przychodza z hooka
+    const loggedIn = false;
+    const isLoading = false;
+    const isMobile = useMediaQuery("screen only and (max-width:768px)");
+
+    return (
+        <>
+
+            <nav>
+                <menu className={"top-menu"}>
+                    {<li id={"inf03"}>INF 0.3</li>}
+                    {!isMobile && !isLoading &&  <li> <MenuItems isMobile={isMobile} isLoading={false}/></li>}
+                    {isLoading && <li>loading...</li>}
+                </menu>
+            </nav>
+
+        </>
+    )
+
+}
+
+const MobileMenu = ({isMobile, loggedIn}) => {
+    const [menuOpened, setMenuOpened] = useState(false);
+
+    let timer;
+    const closeWithDelay = () =>{
+        if(!timer) timer = setTimeout(() => setMenuOpened(false) , 400);
+    }
+
+    const cancelClosing = () =>{
+        if(timer) clearTimeout(timer);
+    }
+    return (
+        <>
+            <li>INF 0.3</li>
+            <li
+                onClick={() => setMenuOpened(!menuOpened)}
+                onMouseOver={() => setMenuOpened(true)}
+                onMouseOut={() => closeWithDelay()}>
+                {!menuOpened && loggedIn && <img src={"src_do_burgera.png"} alt={"burger menu"}/> }
+                {menuOpened && loggedIn && <MenuItems isMobile={isMobile} loggedIn={loggedIn}/> }
+
+                {/*jak nie jest zalogowany to nie moze sie poruszac po burgerze
+                 cala zawartosc i tak jest dostepna dla zalogowanego*/}
+
+                {!loggedIn && <a href={"/pages/login.html"}>login/register</a>}
+            </li>
+        </>
+    )
+}
+
+const MenuItems = ({isMobile, loggedIn}) => {
+    return (
+        <div className={isMobile ? "desktop-items" : "mobile-items"}>
+            {/* tu moze jescze ikonki przed nazwami dla mobili , fajnie sie wypelni */}
+            <a href={"/pages/home.html"} className={isMobile ? "mobile-item" : "desktop-item"}>home</a>
+            <a href={"/pages/dashboard.html"} className={isMobile ? "mobile-item" : "desktop-item"}>dashboard</a>
+            <a href={"/pages/tests.html"} className={isMobile ? "mobile-item" : "desktop-item"}>tests</a>
+            <a href={"/pages/learn.html"} className={isMobile ? "mobile-item" : "desktop-item"}></a> learn
+            {!loggedIn && <a href={"/pages/login.html"} className={isMobile ? "mobile-item" : "desktop-item"}>login/register</a> }
+            {loggedIn && <a href={"/pages/account.html"} className={isMobile ? "mobile-item" : "desktop-item"}>account</a> }
+        </div>
+    )
+}
