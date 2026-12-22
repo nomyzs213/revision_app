@@ -25,7 +25,8 @@ export default defineConfig({
         login: resolve(__dirname, 'pages/login.html'),
         register: resolve(__dirname, 'pages/register.html'),
         dashboard: resolve(__dirname, 'pages/dashboard.html'),
-        account: resolve(__dirname, 'pages/account.html')
+        account: resolve(__dirname, 'pages/account.html'),
+        choose_module: resolve(__dirname, 'pages/choose_module.html')
       },
     },
   },
