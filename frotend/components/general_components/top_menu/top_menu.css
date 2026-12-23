@@ -4,10 +4,9 @@
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    height: 15vh;
+    height: 10vh;
     width: 100%;
-    font-size: 2rem;
+    font-size: 1.5rem;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -21,6 +20,7 @@
 }
 #inf03{
     color: black;
+    font-weight: bold;
 }
 .desktop-item{
     color: #4B586D;

@@ -4,6 +4,9 @@ import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import {mockLessonData, mockLessonsProgress} from "./mockLessonData.js";
 
 
+import "../../global_styles.css";
+import "./module.css";
+
 const Module = () => {
     // tu uzycie hooka do redirecta
     // hook do pobierania ktory modól jest otwarty
@@ -15,11 +18,14 @@ const Module = () => {
     const [loadedLessonNumber, setLoadedLessonNumber] = useState(1);
     const [moduleName, setModuleName] = useState(null);
     const isLoading = false;
+    const [maxLesson, setMaxLesson] = useState(null);
 
     // na czas testowania symulujemy przychodzenie danych z serwera
     useEffect(() => {
-        setLessonData(mockLessonData[0]);
+        setLessonData(mockLessonData);
+        setMaxLesson(mockLessonsProgress.length);
     });
+
     const loadLesson = async (moduleName, lessonTitle) => {
         try{
             const response = await fetch("/api/get_lesson_data", {
@@ -49,20 +55,28 @@ const Module = () => {
     return (
         <>
             <TopMenu/>
-            {!loading && <main>
-                <LessonsProgressBar/>
-                <Lesson lessonData={lessonData}/>
+            {!isLoading && lessonData &&  <main>
+                <LessonsProgressBar compressedLessons={mockLessonsProgress}/>
+                <Lesson lessonData={lessonData} maxLessonNumber={maxLesson} loadLesson={loadLesson} moduleName={moduleName}/>
             </main>}
 
-            {isLoading && <h1>ładowanie...</h1>}
-            <Footer/>
+            {(isLoading || !lessonData) && <h1>ładowanie...</h1>}
+            {/*<Footer/>*/}
         </>
     )
 }
 
-const Lesson = ({lessonData, lastLessonNumber}) => {
+const Lesson = ({lessonData, maxLessonNumber, loadLesson, moduleName}) => {
+
+    const getNextLesson = () => {
+        if(lessonData.number + 1 < maxLessonNumber) loadLesson(moduleName, lessonData.number-1);
+    }
+    const getLastLesson = () => {
+        if(lessonData.number - 1 >= 1) loadLesson(moduleName, lessonData.number -1);
+    }
+
     return (
-        <div>
+        <div className={"lesson-container"}>
            <header>
                <h2>{lessonData.title}</h2>
                <p>{lessonData.description}</p>
@@ -71,15 +85,18 @@ const Lesson = ({lessonData, lastLessonNumber}) => {
             <p>{lessonData.explanation}</p>
             <pre>{lessonData.codeExample}</pre>
             <img src={lessonData.codeResult} alt={"code result"}/>
-            <button>następna lekcja</button>
-            {lessonData.number !== 1 && <button>poprzednia lekcja</button>}
-            {lessonData.number === lastLessonNumber && <button></button> }
+
+            <div className={"get-lesson-container"}>
+                {lessonData.number !== 1 && <button onClick={() => getLastLesson} className={"get-lesson-btn"}>poprzednia lekcja</button>}
+                {lessonData.number < maxLessonNumber && <button onClick={() => getNextLesson} className={"get-lesson-btn"}>następna lekcja</button> }
+            </div>
+
 
         </div>
     )
 }
 
-const LessonsProgressBar = ({moduleName , setLoadedLesson, setLoadedLessonNumber}) => {
+const LessonsProgressBar = ({compressedLessons , moduleName , setLoadedLesson, setLoadedLessonNumber}) => {
     const getLesson = async (lessonNumber) => {
         try{
             const response = await fetch("/api/get_next_lesson", {
@@ -109,16 +126,18 @@ const LessonsProgressBar = ({moduleName , setLoadedLesson, setLoadedLessonNumber
 
     }
     return (
-        <div>
-            {data.map(l => <AsideLesson title={l.title} number={l.number} key={l.number}/>)}
+        <div className={"lesson-progress-bar"}>
+            {compressedLessons.map(l => <AsideLesson title={l.title} number={l.number} key={l.number}/>)}
         </div>
     )
 }
 
 const AsideLesson = ({title, number, loadedLessonNumber}) => {
     return (
-        <section>
-            <h3 className={loadedLessonNumber === number ? "loaded-lesson-header" : "lesson-header"}>{`${number}.`}{title}</h3>
+        <section className={"aside-lesson"}>
+            <p className={loadedLessonNumber === number ? "loaded-lesson-header" : "lesson-header"}>{`${number}.`}{title}</p>
         </section>
     )
 }
+
+export default Module;

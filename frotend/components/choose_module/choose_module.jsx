@@ -4,6 +4,7 @@ import { useMediaQuery } from "@uidotdev/usehooks";
 import Footer from "../general_components/footer/footer.jsx";
 
 import "../../global_styles.css";
+import "./choose_module.css";
 
 const ChooseModule = () => {
     const [moduleSelected, setModuleSelected] = useState(null);
@@ -24,6 +25,7 @@ const ChooseModule = () => {
                     </div>
             </main>}
             {isLoading && <h1>loading...</h1>}
+
             <Footer/>
         </>
     )

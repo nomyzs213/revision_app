@@ -1,6 +1,68 @@
-body{
+/**{*/
+/*    border: 1px dashed black;*/
+/*}*/
+
+
+main{
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
+    padding-left: 2vw;
+    padding-right: 2vw;
+    padding-top: 5vh;
+}
+.lesson-progress-bar{
+    color: #4B586D;
+    margin-top: 5vh;
+    margin-bottom: 20vh;
+    position: fixed;
+    left: 1vw;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    gap: 4vh;
+    width: 20vw;
+    height: 85vh;
+    padding: 15px;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    margin-right: 2vw;
+
+}
+
+.lesson-container{
+    overflow-y: auto;
+    width: 60%;
+    margin-right: 10vw;
+    margin-bottom: 10vh;
+}
+
+.aside-lesson:hover{
+    color: #244FC4;
+    text-decoration: underline;
+    text-decoration-color: #244FC4;
+    cursor: pointer;
+}
+.get-lesson-btn{
+    border: none;
+    background-color: #244FC4;
+    color: #FFFFFF;
+    padding: 5px 4px 5px 4px;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+@media screen and (min-width: 1920px){
+    .get-lesson-btn{
+        font-size: 1.3rem;
+    }
+    .aside-lesson{
+        font-size: 1.4rem;
+        gap: 5vh;
+    }
 }
