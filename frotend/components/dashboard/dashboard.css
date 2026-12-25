@@ -1,0 +1,138 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+main {
+    margin-top: -30vh;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 30vw));
+    justify-content: center;
+    align-items: start;
+    gap: 1rem;
+    padding-top: 1rem;
+    width: 100%;
+}
+
+body::-webkit-scrollbar{
+    -webkit-appearance: none;
+    display: none;
+}
+.learning-info,
+.tests-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+.test-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+header,
+.continue-learning,
+.progress-bar,
+.test-section {
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 20px;
+    width: 100%;
+    min-height: 15vh;
+    text-align: left;
+}
+
+header {
+    text-align: left;
+}
+
+.continue-learning {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.progress-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+input[type=range],
+input[type=range]:disabled {
+    accent-color: #244FC4;
+    width: 100%;
+    opacity: 1;
+    cursor: default;
+    pointer-events: none;
+}
+
+input[type=range]::-webkit-slider-thumb,
+input[type=range]::-moz-range-thumb,
+input[type=range]:disabled::-webkit-slider-thumb,
+input[type=range]:disabled::-moz-range-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    -moz-appearance: none;
+    background-color: #244FC4;
+    border: none;
+}
+
+input[type=range]::-webkit-slider-runnable-track,
+input[type=range]::-moz-range-track,
+input[type=range]:disabled::-webkit-slider-runnable-track,
+input[type=range]:disabled::-moz-range-track {
+    background-color: #E2E8F4;
+}
+
+input[type=range]::-moz-range-progress,
+input[type=range]:disabled::-moz-range-progress {
+    background-color: #244FC4;
+}
+
+h1,
+h2 {
+    color: #000000;
+}
+
+.basic-text {
+    color: #4B586D;
+}
+
+.redirect-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.redirect-btn {
+    background-color: #244FC4;
+    color: #FFFFFF;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    margin-top: 10px;
+    padding: 8px 7px;
+    cursor: pointer;
+}
+
+.test-section {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+/* @media screen and (min-width: 1920px) {
+    header {
+        margin-top: 0;
+    }
+} */
