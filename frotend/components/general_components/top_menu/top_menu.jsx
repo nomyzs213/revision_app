@@ -67,3 +67,4 @@ const MenuItems = ({isMobile, loggedIn}) => {
         </div>
     )
 }
+export default TopMenu;
