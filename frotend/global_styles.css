@@ -1,18 +1,21 @@
-/*
 
-style dla pelnych stron nie komponentow np. jak top_menu , zrozumiale jaworuś ?
- */
 *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
-    height:100vh;
+#root{
+    height:100dvh;
     width: 100vw;
+    text-align: center;
+    overflow: hidden;
+    background-color: #F6F7FA;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    flex-direction: column;
+}
+
+body{
+    margin-top: 10vh;
 }

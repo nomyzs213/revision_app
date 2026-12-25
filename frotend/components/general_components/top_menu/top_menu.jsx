@@ -2,7 +2,8 @@ import {useState} from "react";
 import { useMediaQuery } from "@uidotdev/usehooks";
 import "./top_menu.css";
 
-const TopMenu = () => {
+const TopMenu = ({redirectLoggedOut}) => {
+    // tu jescze jak jest wylogowany to przy renderowaniu top menu go wywala ze strony - useEffect custom hook
     //temp zmienna poki nie ma api pozniej dane przychodza z hooka
     const loggedIn = false;
     const isLoading = false;
@@ -32,15 +33,16 @@ const MobileMenu = ({isMobile, loggedIn}) => {
         if(!timer) timer = setTimeout(() => setMenuOpened(false) , 400);
     }
 
-    const cancelClosing = () =>{
+    const cancelOrOpen = () =>{
         if(timer) clearTimeout(timer);
+        else setMenuOpened(true);
     }
     return (
         <>
             <li>INF-03</li>
             <li
                 onClick={() => setMenuOpened(!menuOpened)}
-                onMouseOver={() => setMenuOpened(true)}
+                onMouseOver={() => cancelOrOpen()}
                 onMouseOut={() => closeWithDelay()}>
                 {!menuOpened && loggedIn && <img src={"src_do_burgera.png"} alt={"burger menu"}/> }
                 {menuOpened && loggedIn && <MenuItems isMobile={isMobile} loggedIn={loggedIn}/> }
@@ -56,15 +58,16 @@ const MobileMenu = ({isMobile, loggedIn}) => {
 
 const MenuItems = ({isMobile, loggedIn}) => {
     return (
-        <div className={isMobile ? "mobile-items" : "desktop-item"}>
+        <div className={isMobile ? "mobile-items" : "desktop-items"}>
             {/* tu moze jescze ikonki przed nazwami dla mobili , fajnie sie wypelni */}
-            <a href={"/pages/home.html"} className={isMobile ? "mobile-item" : "desktop-item"}>home</a>
-            <a href={"/pages/dashboard.html"} className={isMobile ? "mobile-item" : "desktop-item"}>dashboard</a>
-            <a href={"/pages/tests.html"} className={isMobile ? "mobile-item" : "desktop-item"}>tests</a>
-            <a href={"/pages/learn.html"} className={isMobile ? "mobile-item" : "desktop-item"}></a> learn
-            {!loggedIn && <a href={"/pages/login.html"} className={isMobile ? "mobile-item" : "desktop-item"}>login/register</a> }
-            {loggedIn && <a href={"/pages/account.html"} className={isMobile ? "mobile-item" : "desktop-item"}>account</a> }
+            <a href={"/pages/home.html"} className={isMobile ? "mobile-item" : "desktop-item"}>strona główna</a>
+            {loggedIn && <a href={"/pages/dashboard.html"} className={isMobile ? "mobile-item" : "desktop-item"}>panel</a>}
+            {loggedIn && <a href={"/pages/tests.html"} className={isMobile ? "mobile-item" : "desktop-item"}>testy</a> }
+            {loggedIn && <a href={"/pages/learn.html"} className={isMobile ? "mobile-item" : "desktop-item"}>nauka</a>}
+            {!loggedIn && <a href={"/pages/login.html"} className={isMobile ? "mobile-item" : "desktop-item"}>zaloguj/zarejstruj się</a> }
+            {loggedIn && <a href={"/pages/account.html"} className={isMobile ? "mobile-item" : "desktop-item"}>konto</a> }
         </div>
     )
 }
+
 export default TopMenu;
