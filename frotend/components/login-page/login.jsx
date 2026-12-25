@@ -56,7 +56,7 @@ const LoginForm = () => {
             <TopMenu/>
             <section className={"login-container"}>
             <h1>Logowanie</h1>
-            <form method={"post"} name="login-form" onSubmit={cleanFormData}>
+            <form method={"post"} name="login-form" onSubmit={(e) => cleanFormData(e)}>
                 <input
                     type={"email"}
                     name={"email"}
