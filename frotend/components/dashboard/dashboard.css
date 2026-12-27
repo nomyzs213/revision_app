@@ -113,15 +113,6 @@ h2 {
     justify-content: center;
 }
 
-.redirect-btn {
-    background-color: #244FC4;
-    color: #FFFFFF;
-    border-radius: 6px;
-    border: 1px solid transparent;
-    margin-top: 10px;
-    padding: 8px 7px;
-    cursor: pointer;
-}
 
 .test-section {
     padding: 30px;
