@@ -8,7 +8,6 @@ const LoginForm = () => {
   const [message, setMessage] = useState("");
   const emailRef = useRef(null);
   const passwordRef = useRef(null);
-  const confirmRef = useRef(null);
 
   const cleanFormData = async (e) => {
     e.preventDefault();
