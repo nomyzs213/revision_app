@@ -1,0 +1,8 @@
+PUT http://localhost:8080/api.com/update
+
+{
+    "username":"test123",
+    "password":"123456",
+    "email":"@gmail.com",
+    "token":"token"
+}
