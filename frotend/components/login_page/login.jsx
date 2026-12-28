@@ -3,7 +3,7 @@ import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import Footer from "../general_components/footer/footer.jsx";
 import {useRef, useState} from "react";
 import "./login.css";
-
+import "../../global_styles.css";
 const LoginForm = () => {
     const [message, setMessage] = useState("");
     const emailRef = useRef(null);
