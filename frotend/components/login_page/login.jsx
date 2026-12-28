@@ -3,7 +3,7 @@ import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import Footer from "../general_components/footer/footer.jsx";
 import {useRef, useState} from "react";
 import "./login.css";
-
+import "../../global_styles.css";
 const LoginForm = () => {
     const [message, setMessage] = useState("");
     const emailRef = useRef(null);
@@ -20,7 +20,7 @@ const LoginForm = () => {
         }
 
         if(cleanPassword.length < 8) {
-           setMessage("Password must be longer than 8 characters");
+           setMessage("Password muste be longer than 8 characters");
            return;
         }
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -42,7 +42,7 @@ const LoginForm = () => {
             })
             const data = await res.json();
             if (!res.ok) {
-                setMessage(data.message || "Failed to login");
+                setMessage(data.message || "Failed to account_actions");
                 return;
             }
         }

@@ -1,13 +1,17 @@
 import {useState} from "react";
 import { useMediaQuery } from "@uidotdev/usehooks";
+import {useLoginStatus} from "../../../custom_hooks/session_hooks.js";
+
 import "./top_menu.css";
 
 const TopMenu = ({redirectLoggedOut}) => {
     // tu jescze jak jest wylogowany to przy renderowaniu top menu go wywala ze strony - useEffect custom hook
     //temp zmienna poki nie ma api pozniej dane przychodza z hooka
-    const loggedIn = false;
-    const isLoading = false;
-    const isMobile = useMediaQuery("screen only and (max-width:768px)");
+
+    const [loggedIn, setLoggedIn] = useState(null);
+    const isLoading = useLoginStatus(setLoggedIn);
+
+    const isMobile = useMediaQuery("only screen and (max-width : 768px)");
 
     return (
         <>
@@ -15,7 +19,8 @@ const TopMenu = ({redirectLoggedOut}) => {
             <nav>
                 <menu className={"top-menu"}>
                     {<li id={"inf03"}>INF 0.3</li>}
-                    {!isMobile && !isLoading &&  <li> <MenuItems isMobile={isMobile} isLoading={false}/></li>}
+                    {!isMobile && !isLoading &&  <li> <MenuItems isMobile={isMobile} isLoading={isLoading}/></li>}
+                    {!isLoading && isMobile && <MobileMenu/>}
                     {isLoading && <li>loading...</li>}
                 </menu>
             </nav>
@@ -39,7 +44,6 @@ const MobileMenu = ({isMobile, loggedIn}) => {
     }
     return (
         <>
-            <li>INF-03</li>
             <li
                 onClick={() => setMenuOpened(!menuOpened)}
                 onMouseOver={() => cancelOrOpen()}
@@ -50,7 +54,7 @@ const MobileMenu = ({isMobile, loggedIn}) => {
                 {/*jak nie jest zalogowany to nie moze sie poruszac po burgerze
                  cala zawartosc i tak jest dostepna dla zalogowanego*/}
 
-                {!loggedIn && <a href={"/pages/login.html"}>login/register</a>}
+                {!loggedIn && <a href={"/pages/login.html"} className={"desktop-item"}>login/register</a>}
             </li>
         </>
     )
