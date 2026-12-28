@@ -42,7 +42,7 @@ const LoginForm = () => {
             })
             const data = await res.json();
             if (!res.ok) {
-                setMessage(data.message || "Failed to login");
+                setMessage(data.message || "Failed to account_actions");
                 return;
             }
         }
