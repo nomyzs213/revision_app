@@ -20,7 +20,7 @@ const LoginForm = () => {
         }
 
         if(cleanPassword.length < 8) {
-           setMessage("Password must be longer than 8 characters");
+           setMessage("Password muste be longer than 8 characters");
            return;
         }
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
