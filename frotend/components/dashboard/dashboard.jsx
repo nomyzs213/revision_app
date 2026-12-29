@@ -1,11 +1,17 @@
-import {useEffect, useRef} from "react";
+import {useEffect, useRef, useState} from "react";
 import Footer from "../general_components/footer/footer.jsx";
 import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import "./dashboard.css";
 import "../../global_styles.css";
+import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
 
 const Dashboard = () => {
-    const isLoading = false;
+    const [loggedIn, setLoggedIn] = useState(null);
+    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+    useLoginStatus(setIsLoadingStatus,setLoggedIn);
+    useRedirectUser(setIsLoadingRedirect);
+
     let unlockedFinalTest, unlockedModuleTest , lessonProgress , maxLessons;
     lessonProgress = 20;
     maxLessons = 30;
@@ -21,9 +27,9 @@ const Dashboard = () => {
 
     return (
         <>
-            <TopMenu/>
-            {isLoading && <h1>ładowanie...</h1>}
-            {!isLoading && <main>
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
+            {!isLoadingStatus && !isLoadingRedirect && <main>
 
                <div className={"learning-info"}>
                    <header>

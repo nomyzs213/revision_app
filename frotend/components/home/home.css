@@ -1,0 +1,29 @@
+main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3vh;
+}
+
+body::-webkit-scrollbar{
+    display: none;
+    -webkit-appearance: none;
+}
+section{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    border: 2px dashed #244FC4;
+    width: 40%;
+    height: 15vh;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.redirect-btn{
+    font-size: 1.3rem;
+    margin-bottom: 10vh;
+}

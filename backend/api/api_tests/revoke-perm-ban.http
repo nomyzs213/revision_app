@@ -1,0 +1,7 @@
+DELETE http://localhost:8080/api.com/revokePermban
+Authorization: 
+Content-Type: application/json
+
+{
+    "IP":"ip"
+}
