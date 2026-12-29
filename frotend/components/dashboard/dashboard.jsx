@@ -74,7 +74,7 @@ const TestsSections = ({unlockedFinalTest , unlockedModuleTest}) => {
 
     const testsClicked = (e)=> {
         e.preventDefault()
-        window.location.replace("/pages/test.html")
+        window.location.href="/pages/choose_test.html"
     }
     return (
         <div className={"test-sections"}>
