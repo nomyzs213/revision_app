@@ -62,7 +62,7 @@ const MenuItems = ({isMobile, loggedIn}) => {
             {/* tu moze jescze ikonki przed nazwami dla mobili , fajnie sie wypelni */}
             <a href={"/pages/home.html"} className={isMobile ? "mobile-item" : "desktop-item"}>strona główna</a>
             {loggedIn && <a href={"/pages/dashboard.html"} className={isMobile ? "mobile-item" : "desktop-item"}>panel</a>}
-            {loggedIn && <a href={"/pages/tests.html"} className={isMobile ? "mobile-item" : "desktop-item"}>testy</a> }
+            {loggedIn && <a href={"/pages/choose_test.html"} className={isMobile ? "mobile-item" : "desktop-item"}>testy</a> }
             {loggedIn && <a href={"/pages/learn.html"} className={isMobile ? "mobile-item" : "desktop-item"}>nauka</a>}
             {!loggedIn && <a href={"/pages/login.html"} className={isMobile ? "mobile-item" : "desktop-item"}>zaloguj/zarejstruj się</a> }
             {loggedIn && <a href={"/pages/account.html"} className={isMobile ? "mobile-item" : "desktop-item"}>konto</a> }

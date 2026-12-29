@@ -1,0 +1,155 @@
+.choose-test {
+    width: min(760px, 92vw);
+    max-height: 76dvh;
+    overflow-y: auto;
+    padding: 32px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 28px #17255414;
+    text-align: left;
+}
+
+.choose-test h1 {
+    color: #172554;
+    font-size: 2rem;
+    text-align: center;
+}
+
+.choose-test-intro {
+    margin: 8px 0 24px;
+    color: #64748b;
+    text-align: center;
+}
+
+.choose-test fieldset {
+    margin: 0 0 22px;
+    border: 0;
+}
+
+.choose-test legend {
+    margin-bottom: 10px;
+    color: #172554;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.test-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.test-option,
+.count-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.test-option.selected,
+.count-option.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+}
+
+.test-option input,
+.count-option input,
+.time-option input {
+    accent-color: #2563eb;
+}
+
+.test-option span {
+    display: grid;
+    gap: 3px;
+}
+
+.test-option small {
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.test-option.locked {
+    position: relative;
+    grid-column: span 2;
+    border-style: dashed;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.question-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.count-option {
+    justify-content: center;
+    min-width: 76px;
+}
+
+.time-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.time-limit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    color: #334155;
+}
+
+.time-limit input {
+    width: 90px;
+    padding: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.start-test {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.start-test:hover {
+    background: #1d4ed8;
+}
+
+#root {
+    min-height: 100dvh;
+    height: auto;
+    overflow: auto;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+@media (max-width: 520px) {
+    .choose-test {
+        max-height: none;
+        padding: 22px 16px;
+    }
+
+    .test-options {
+        grid-template-columns: 1fr;
+    }
+
+    .test-option.locked {
+        grid-column: auto;
+    }
+}
