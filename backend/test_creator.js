@@ -1,8 +1,9 @@
 import {jsQuestions} from "./module_questions/js_questions.js";
 import {cssQuestions} from "./module_questions/css_questions.js";
 import {htmlQuestions} from "./module_questions/html_questions.js";
+import {all} from "express/lib/application.js";
 
-export class Test{
+export class TestCreator{
     constructor(questionsAmount, moduleName) {
         if (!['html' , 'css' , 'js' , "mix"].includes(moduleName) || typeof moduleName !=='string') {
             throw new Error(`invalid test parameter - moduleName: ${typeof moduleName} should be a string of content html, css or js`);
@@ -66,7 +67,25 @@ export class Test{
             default:
                 throw new Error("invalid module name");
         }
+        this.allQuestions = allQuestions;
         return allQuestions;
+    }
+
+    filterCorrectAnswerTags(){
+        if(!this.allQuestions){
+            throw new Error("there are no questions to filter!");
+        }
+        return this.allQuestions.map(q => {
+            q.answers = q.answers.map(a => {
+                a = {
+                    number: a.number,
+                    text: a.text
+                }
+                return a;
+            });
+            return q;
+        });
+
     }
 }
 

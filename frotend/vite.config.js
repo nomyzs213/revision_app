@@ -27,7 +27,7 @@ export default defineConfig({
         dashboard: resolve(__dirname, 'pages/dashboard.html'),
         account: resolve(__dirname, 'pages/account.html'),
         choose_module: resolve(__dirname, 'pages/choose_module.html'),
-        choose_test: resolve(__dirname, 'pages/choose_test.html')
+        test_form: resolve(__dirname, 'pages/test_form.html')
       },
     },
   },

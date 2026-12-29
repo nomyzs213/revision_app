@@ -61,7 +61,7 @@ const ContinueLearning = ({moduleName, lessonName}) => {
             </div>
 
 
-            <button className={"redirect-btn"} onClick={() => window.location.href="/pages/module.html"}>
+            <button className={"redirect-btn"} onClick={() => window.location.replace("/pages/module.html")}>
                 wznów naukę
             </button>
 

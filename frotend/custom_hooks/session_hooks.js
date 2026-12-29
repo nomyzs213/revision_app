@@ -26,9 +26,14 @@ export const useLoginStatus = (setIsLoading, setLoginStatus) => {
 }
 
 
+// określamy ktorego uzytkownika wywalac
+// np. uzytkownik niezalogowany nie powwiniem miec dostępu do account
+// ale za to zalogowany do strony logowania/rejstracji - ma juz sesje
 
 
 export const useRedirectUser = (setIsLoading, loggedIn) => {
+    if(setIsLoading === null) return;
+
     const loggedInSet = ["login.html", "register.html"];
     const loggedOutSet = ["account.html" , "admin.html" , "choose_module.html", "dashboard.html" , "module.html" , "test.html"];
 
@@ -36,11 +41,11 @@ export const useRedirectUser = (setIsLoading, loggedIn) => {
     useEffect(() => {
         const check = async () => {
             if(loggedIn && loggedInSet.includes(page)){
-                window.location.href = "http://localhost:5173/pages/dashboard.html";
+                window.location.replace("/pages/dashboard.html");
                 return;
             }
             if(!loggedIn && loggedOutSet.includes(page)){
-                window.location.href ="http://localhost:5173/pages/home.html";
+                window.location.replace("/pages/home.html");
                 return;
             }
             setIsLoading(false);

@@ -38,7 +38,7 @@ const Home = () => {
                     <p>Nie będziemy cie tu nie potrzebnie trzymać.Usuń swoje konto i idź odpocznij.My polecamy gry komputerowe - mogą dobrze odstresować</p>
                 </section>
 
-                <button className={"redirect-btn"} onClick={() => window.location.href="/pages/login.html"}>
+                <button className={"redirect-btn"} onClick={() => window.location.replace("/pages/login.html")}>
                     zaloguj/zarejstruj się
 
                 </button>
