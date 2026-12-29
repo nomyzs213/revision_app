@@ -1,7 +1,7 @@
 // code by Szymon Jaworek (noway)
 import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import Footer from "../general_components/footer/footer.jsx";
-import {useRef, useState} from "react";
+import { useRef, useState } from "react";
 import "./login.css";
 import "../../global_styles.css";
 import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
@@ -19,10 +19,10 @@ const LoginForm = () => {
     const cleanFormData = async (e) => {
         e.preventDefault();
 
-        const cleanEmail = emailRef.current.value.replaceAll(" ", "")
+        const cleanEmail = emailRef.current.value.replaceAll(" ", "");
         const cleanPassword = passwordRef.current.value.replaceAll(" ", "");
 
-        if (message !== null){
+        if (message !== null) {
             setMessage(null);
         }
 
@@ -31,7 +31,7 @@ const LoginForm = () => {
            return;
         }
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        if(cleanEmail.length < 8 || !emailRegex.test(cleanEmail)){
+        if (cleanEmail.length < 8 || !emailRegex.test(cleanEmail)) {
             setMessage("Invalid email address");
             return;
         }
@@ -45,19 +45,17 @@ const LoginForm = () => {
                 body: JSON.stringify({
                     email: cleanEmail,
                     password: cleanPassword,
-                })
-            })
-            const data = await res.json();
+                }),
+            });
             if (!res.ok) {
                 setMessage(data.message || "Failed to account_actions");
                 return;
             }
-        }
-        catch {
+        } catch {
             setMessage("Błąd połączenia z serwerem");
         }
         setMessage("Zalogowano pomyślnie!");
-    }
+    };
     return (
         <>
             {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
@@ -84,9 +82,8 @@ const LoginForm = () => {
             <h3>Nie masz konta? Zarejestruj się!</h3>
             </section>}
 
-            <Footer/>
+            <Footer />
         </>
-    )
-}
-export default LoginForm
-
+    );
+};
+export default LoginForm;
