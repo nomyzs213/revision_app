@@ -17,7 +17,7 @@ const ChooseModule = () => {
     useRedirectUser(setIsLoadingRedirect, loggedIn);
 
     const loadModule = async (m) => {
-        window.location.href = `/api/load_module?module=${m.name}`;
+        window.location.replace(`/api/load_module?module=${m.name}`;) // tymczasowo to jest do poprawny
     }
 
     return (
