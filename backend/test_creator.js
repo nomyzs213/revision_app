@@ -87,7 +87,3 @@ function fisherYatesShuffle(array) {
     return array;
 }
 
-const test = new Test(15, 'mix').generate();
-console.dir(test, { depth: null, colors: true });
-console.log(`
-${test.length}`);
