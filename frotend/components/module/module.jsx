@@ -49,7 +49,7 @@ const Module = () => {
             }
 
             const data = await response.json();
-            if (data.title === null || data ===  {}) window.location.href="/pages/choose_module.html";
+            if (data.title === null || data ===  {}) window.location.replace("/pages/choose_module.html");
             setLessonData(data);
         }
         catch (err){
@@ -119,7 +119,7 @@ const LessonsProgressBar = ({compressedLessons , moduleName , setLoadedLesson, s
                 // tu mozna zrobic ze w localstorage ustawiamy wiadmosc
                 // odczytujemy ja na drugiej stronie
                 // powiadamiamy co sie stalo
-                window.location.href="/pages/choose_module.html";
+                window.location.replace("/pages/choose_module.html");
             }
             const data = await response.json();
             setLoadedLesson(data);

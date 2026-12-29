@@ -61,7 +61,7 @@ const ContinueLearning = ({moduleName, lessonName}) => {
             </div>
 
 
-            <button className={"redirect-btn"} onClick={() => window.location.href="/pages/module.html"}>
+            <button className={"redirect-btn"} onClick={() => window.location.replace("/pages/module.html")}>
                 wznów naukę
             </button>
 
@@ -74,7 +74,7 @@ const TestsSections = ({unlockedFinalTest , unlockedModuleTest}) => {
 
     const testsClicked = (e)=> {
         e.preventDefault()
-        window.location.href="/pages/tests.html"
+        window.location.replace("/pages/test.html")
     }
     return (
         <div className={"test-sections"}>
