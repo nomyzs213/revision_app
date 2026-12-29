@@ -4,10 +4,17 @@ import Footer from "../general_components/footer/footer.jsx";
 import {useRef, useState} from "react";
 import "./login.css";
 import "../../global_styles.css";
+import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
+
 const LoginForm = () => {
     const [message, setMessage] = useState("");
     const emailRef = useRef(null);
     const passwordRef = useRef(null);
+    const [loggedIn, setLoggedIn] = useState(null);
+    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+    useLoginStatus(setIsLoadingStatus,setLoggedIn);
+    useRedirectUser(setIsLoadingRedirect);
 
     const cleanFormData = async (e) => {
         e.preventDefault();
@@ -53,8 +60,9 @@ const LoginForm = () => {
     }
     return (
         <>
-            <TopMenu/>
-            <section className={"login-container"}>
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
+            {!isLoadingStatus && !isLoadingRedirect &&<section className={"login-container"}>
             <h1>Logowanie</h1>
             <form method={"post"} name="login-form" onSubmit={(e) => cleanFormData(e)}>
                 <input
@@ -74,7 +82,7 @@ const LoginForm = () => {
                 />
             </form>
             <h3>Nie masz konta? Zarejestruj się!</h3>
-            </section>
+            </section>}
 
             <Footer/>
         </>

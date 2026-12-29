@@ -5,26 +5,31 @@ import Footer from "../general_components/footer/footer.jsx";
 
 import "../../global_styles.css";
 import "./choose_module.css";
+import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
 
 const ChooseModule = () => {
     const [moduleSelected, setModuleSelected] = useState(null);
 
-    const modules = [];
-    const isLoading = false
+    const [loggedIn, setLoggedIn] = useState(null);
+    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+    useLoginStatus(setIsLoadingStatus,setLoggedIn);
+    useRedirectUser(setIsLoadingRedirect, loggedIn);
+
     const loadModule = async (m) => {
         window.location.href = `/api/load_module?module=${m.name}`;
     }
 
     return (
         <>
-            <TopMenu/>
-            {!isLoading && <main>
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
+            {!isLoadingStatus && !isLoadingRedirect && <main>
                     <h1>Wybierz modół</h1>
                     <div className={"modules-container"}>
                         {modules.map(m => <Module module={m}/>)}
                     </div>
             </main>}
-            {isLoading && <h1>loading...</h1>}
 
             <Footer/>
         </>

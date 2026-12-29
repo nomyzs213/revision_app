@@ -5,9 +5,15 @@ import {useRef, useState} from "react";
 import "../../global_styles.css";
 import "./account.css";
 import Popup from "../general_components/popup/popup.jsx";
+import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
 
 const Account = () => {
-    const isLoading = false;
+
+    const [loggedIn, setLoggedIn] = useState(null);
+    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+    useLoginStatus(setIsLoadingStatus,setLoggedIn);
+    useRedirectUser(setIsLoadingRedirect);
 
     const emailRef = useRef(null);
     const passwordRef = useRef(null);
@@ -97,13 +103,12 @@ const Account = () => {
         }
 
     }
+    {/*{!true && <Popup/>}*/}
     return(
         <>
-            <TopMenu/>
-            {!true && <Popup/>}
-
-            {isLoading && <h1>Ładowanie...</h1>}
-            {!isLoading && <main>
+        {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
+            {!isLoadingStatus && !isLoadingRedirect && <main>
                 <h1>Konto</h1>
 
                 <section className={"change-section"}>

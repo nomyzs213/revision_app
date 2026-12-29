@@ -1,13 +1,21 @@
 import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import Footer from "../general_components/footer/footer.jsx";
-
 import "../../global_styles.css";
 import "./home.css";
+import {useState} from "react";
+import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
+
 const Home = () => {
+    const [loggedIn, setLoggedIn] = useState(null);
+    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+    useLoginStatus(setIsLoadingStatus,setLoggedIn);
+    useRedirectUser(setIsLoadingRedirect);
     return (
         <>
-            <TopMenu/>
-            <main>
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
+            {!isLoadingStatus && !isLoadingRedirect && <main>
                 <h1>Przygotuj się do INF.03 w swoim tempie!</h1>
 
                 <section>
@@ -34,7 +42,7 @@ const Home = () => {
                     zaloguj/zarejstruj się
 
                 </button>
-            </main>
+            </main>}
 
             <Footer/>
         </>

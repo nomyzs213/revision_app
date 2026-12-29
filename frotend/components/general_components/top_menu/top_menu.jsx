@@ -4,12 +4,9 @@ import {useLoginStatus} from "../../../custom_hooks/session_hooks.js";
 
 import "./top_menu.css";
 
-const TopMenu = ({redirectLoggedOut}) => {
+const TopMenu = ({loggedIn}) => {
     // tu jescze jak jest wylogowany to przy renderowaniu top menu go wywala ze strony - useEffect custom hook
     //temp zmienna poki nie ma api pozniej dane przychodza z hooka
-
-    const [loggedIn, setLoggedIn] = useState(null);
-    const isLoading = useLoginStatus(setLoggedIn);
 
     const isMobile = useMediaQuery("only screen and (max-width : 768px)");
 
@@ -19,9 +16,9 @@ const TopMenu = ({redirectLoggedOut}) => {
             <nav>
                 <menu className={"top-menu"}>
                     {<li id={"inf03"}>INF 0.3</li>}
-                    {!isMobile && !isLoading &&  <li> <MenuItems isMobile={isMobile} isLoading={isLoading}/></li>}
-                    {!isLoading && isMobile && <MobileMenu/>}
-                    {isLoading && <li>loading...</li>}
+                    {!isMobile &&  <li> <MenuItems isMobile={isMobile} isLoading={isLoading}/></li>}
+                    {isMobile && <MobileMenu/>}
+
                 </menu>
             </nav>
 
