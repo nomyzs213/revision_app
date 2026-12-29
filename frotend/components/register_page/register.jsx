@@ -1,3 +1,4 @@
+// code again by Szymon Jaworek (noway)
 import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import Footer from "../general_components/footer/footer.jsx";
 import { useRef, useState } from "react";

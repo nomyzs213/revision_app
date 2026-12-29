@@ -10,12 +10,13 @@ const LoginForm = () => {
     const [message, setMessage] = useState("");
     const emailRef = useRef(null);
     const passwordRef = useRef(null);
-    const [loggedIn, setLoggedIn] = useState(null);
-    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
-    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
-    useLoginStatus(setIsLoadingStatus,setLoggedIn);
-    useRedirectUser(setIsLoadingRedirect);
-
+//     const [loggedIn, setLoggedIn] = useState(null);
+//     const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+//     const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+//     useLoginStatus(setIsLoadingStatus,setLoggedIn);
+//     useRedirectUser(setIsLoadingRedirect);
+      const isLoadingRedirect = false;
+      const isLoadingStatus = false;
     const cleanFormData = async (e) => {
         e.preventDefault();
 
@@ -58,7 +59,7 @@ const LoginForm = () => {
     };
     return (
         <>
-            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={false}/>}
             {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
             {!isLoadingStatus && !isLoadingRedirect &&<section className={"login-container"}>
             <h1>Logowanie</h1>
