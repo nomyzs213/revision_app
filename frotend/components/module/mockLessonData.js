@@ -14,8 +14,6 @@ const counter = createCounter();
 console.log(counter()); // 1
 console.log(counter()); // 2`,
     codeResult: "https://placehold.co/640x240/1e293b/e2e8f0?text=Output%3A+1%2C+2",
-    hasNext: true,
-    hasPrevious: false,
 };
 
 export const mockLessonsProgress = [

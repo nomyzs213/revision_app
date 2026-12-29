@@ -6,18 +6,23 @@ import {mockLessonData, mockLessonsProgress} from "./mockLessonData.js";
 
 import "../../global_styles.css";
 import "./module.css";
+import {useLoginStatus, useRedirectUser} from "../../custom_hooks/session_hooks.js";
 
 const Module = () => {
     // tu uzycie hooka do redirecta
     // hook do pobierania ktory modól jest otwarty
     // pobieranie wszystkich lekcji- tylko headery modulow oraz ich numer
     // jak sie kliknie na dana lekcje to dopiero pobieramy cale dane lekcji
+    const [loggedIn, setLoggedIn] = useState(null);
+    const [isLoadingStatus, setIsLoadingStatus] = useState(true);
+    const [isLoadingRedirect , setIsLoadingRedirect] = useState(true);
+    useLoginStatus(setIsLoadingStatus,setLoggedIn);
+    useRedirectUser(setIsLoadingRedirect);
 
     const [error, setError] = useState(null);
     const [lessonData, setLessonData] = useState(null);
     const [loadedLessonNumber, setLoadedLessonNumber] = useState(1);
     const [moduleName, setModuleName] = useState(null);
-    const isLoading = false;
     const [maxLesson, setMaxLesson] = useState(null);
 
     // na czas testowania symulujemy przychodzenie danych z serwera
@@ -54,13 +59,13 @@ const Module = () => {
     }
     return (
         <>
-            <TopMenu/>
-            {!isLoading && lessonData &&  <main>
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
+            {!isLoadingStatus && !isLoadingRedirect && <main>
                 <LessonsProgressBar compressedLessons={mockLessonsProgress}/>
                 <Lesson lessonData={lessonData} maxLessonNumber={maxLesson} loadLesson={loadLesson} moduleName={moduleName}/>
             </main>}
 
-            {(isLoading || !lessonData) && <h1>ładowanie...</h1>}
             {/*<Footer/>*/}
         </>
     )
