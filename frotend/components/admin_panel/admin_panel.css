@@ -1,0 +1,91 @@
+.admin-panel {
+    width: min(90%, 1000px);
+    padding: 24px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(36, 79, 196, 0.08);
+    text-align: left;
+}
+
+.admin-panel h1 {
+    margin-bottom: 20px;
+    color: #000000;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 750px;
+    background-color: #ffffff;
+}
+
+.users-table th,
+.users-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f4;
+    text-align: center;
+}
+
+.users-table th {
+    background-color: #547ae1;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.users-table td {
+    color: #4b586d;
+}
+
+.users-table tbody tr:hover {
+    background-color: #f6f7fa;
+}
+
+.banned-status {
+    color: #b42318 !important;
+    font-weight: bold;
+}
+
+.active-status {
+    color: #247a43 !important;
+    font-weight: bold;
+}
+
+.user-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ban-button,
+.delete-button {
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ban-button {
+    background-color: #e2e8f4;
+    color: #244fc4;
+}
+
+.delete-button {
+    background-color: #e2e8f4;
+    color: #b42318;
+}
+
+@media (max-width: 600px) {
+    .admin-panel {
+        width: 95%;
+        padding: 16px;
+        overflow-x: auto;
+    }
+
+    .users-table {
+        min-width: 750px;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 10px;
+    }
+}
