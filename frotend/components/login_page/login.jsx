@@ -62,7 +62,7 @@ const LoginForm = () => {
     };
     return (
         <>
-            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
+            {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={false}/>}
             {(isLoadingStatus || isLoadingRedirect) && <h1>Ładowanie...</h1>}
             {!isLoadingStatus && !isLoadingRedirect && <section className={"login-container"}>
                 <h1>Logowanie</h1>
