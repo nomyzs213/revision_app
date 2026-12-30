@@ -1,16 +1,23 @@
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 
-export default function useTestData(isLoadingLoginStatus ,isLoadingRedirect, setTestData){
-    if(isLoadingRedirect || isLoadingLoginStatus) return;
+export function useTestData(isLoadingLoginStatus ,isLoadingRedirect, setTestData , setLoadingData){
+    // timeLimit w unixie Date.now() + minuty na ms
+    const [timeLimit, setTimeLimit] = useState(null);
+    const [questionsAmount, setQuestionsAmount] = useState(null);
+    const [moduleName , setModuleName] = useState(null);
 
     useEffect(() => {
+        if(isLoadingRedirect || isLoadingLoginStatus || !setTestData || !setLoadingData) return;
+
         const params = new URLSearchParams(window.location.search);
         if(params.size !== 3){
             console.log("nie można wczytać strony z brakującymi parametrami!");
+            window.location.replace("/pages/errors/401.html");
+            return;
         }
-        const timeLimit = params.get("timeLimit");
-        const moduleName = params.get("moduleName");
-        const questionsAmount = params.get("questionsAmount");
+        setTimeLimit(params.get("timeLimit"));
+        setModuleName(params.get("moduleName"));
+        setQuestionsAmount(params.get("questionsAmount"));
 
         const load = async () => {
             const response = await fetch("/api/start-test", {
@@ -34,9 +41,59 @@ export default function useTestData(isLoadingLoginStatus ,isLoadingRedirect, set
                 return;
             }
             setTestData(data);
+            setLoadingData(false);
         }
         void load();
 
     }, [isLoadingLoginStatus, isLoadingRedirect]);
+    return [timeLimit, questionsAmount, moduleName];
+}
+
+export function useSubmit(submit, userAnswers){
+
+    useEffect(() => {
+        if(!submit || userAnswers == null) return;
+        const submit = async () => {
+            const response = await fetch("/api/submit-test", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({testData: userAnswers})
+            })
+        }
+        // tu backend bedzie robil redirect na strone z wynikami
+        void submit();
+    }, [submit , userAnswers]);
+}
+
+export function useQuestion(questionIndex ,setCurrentQuestion, testData){
+    useEffect(() =>  {
+        if(questionIndex == null || !setCurrentQuestion || !Array.isArray(testData)) return;
+        setCurrentQuestion(testData[questionIndex]);
+    }, [questionIndex, setCurrentQuestion, testData]);
+}
+
+export function useSelectAnswer(questionId, answerNumber, testData, setTestData){
+    //answerNumber to numerek odpowiedzi przypisany w obiekcie pytan
+    useEffect(() => {
+        // || !testData - mozliwe ze to trzeba dodac do ifa
+        if(!questionId || answerNumber == null) return;
+        const question = testData.find(q => q.id === questionId);
+        const questionIndex = testData.findIndex(question);
+        question.answers = question.answers.map(q => {
+            if (q.number === answerNumber) {
+                q.isCorrect = true;
+                return q;
+            }
+            return {
+                number: q.number,
+                text: q.text
+            }
+        });
+        testData[questionIndex] = question;
+        setTestData(testData);
+
+    }, [answerNumber]);
 
 }
