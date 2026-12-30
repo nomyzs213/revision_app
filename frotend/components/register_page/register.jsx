@@ -94,7 +94,7 @@ const RegisterForm = () => {
                     <input type={"submit"} />
                 </form>
                 {message && <p>{message}</p>}
-                <h3>Masz już konto? Zaloguj się!</h3>
+                <h3>Masz już konto? <a href="/pages/login.html">Zaloguj się</a></h3>
             </section>}
 
             <Footer />

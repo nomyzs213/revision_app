@@ -9,7 +9,6 @@ const LoginForm = () => {
     const [message, setMessage] = useState("");
     const emailRef = useRef(null);
     const passwordRef = useRef(null);
-    const confirmRef = useRef(null);
 
     // const [loggedIn, setLoggedIn] = useState(null);
     // const [isLoadingStatus, setIsLoadingStatus] = useState(true);
@@ -86,7 +85,7 @@ const LoginForm = () => {
                     <input type={"submit"} />
                 </form>
                 {message && <p>{message}</p>}
-                <h3>Nie masz konta? Zarejestruj się!</h3>
+                <h3>Nie masz konta? <a href="/pages/register.html">Zarejestruj się</a></h3>
             </section>}
 
             <Footer />

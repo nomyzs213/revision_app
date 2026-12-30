@@ -1,7 +1,52 @@
 .register-container {
+  width: min(420px, calc(100% - 32px));
+  padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    position: absolute;
+  gap: 16px;
+  border: 1px solid #DCE4F5;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.register-container h1 {
+  color: #202B3D;
+}
+
+.register-container form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.register-container input {
+  padding: 10px;
+  border: 1px solid #C9D2E3;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.register-container input[type="submit"] {
+  border: 0;
+  background: #244FC4;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.register-container h3 {
+  color: #4B586D;
+  font-size: 1rem;
+}
+
+.register-container a {
+  color: #244FC4;
+}
+
+@media (max-width: 480px) {
+  .register-container {
+    padding: 22px;
+  }
 }

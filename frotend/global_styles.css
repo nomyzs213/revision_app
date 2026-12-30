@@ -7,19 +7,21 @@
     box-sizing: border-box;
 }
 #root{
-    height:100dvh;
-    width: 100vw;
+    height: 100dvh;
+    width: 100%;
     text-align: center;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: auto;
     background-color: #F6F7FA;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     flex-direction: column;
+    padding-top: 10vh;
 }
 
 body{
-    margin-top: 10vh;
+    margin: 0;
 }
 
 .redirect-btn, .action-btn{

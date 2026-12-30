@@ -1,14 +1,13 @@
 .footer-text{
-    color: #535b78;
+    color: #535B78;
     text-align: center;
+    padding: 12px 16px;
 }
-footer{
-    height: 10vh;
-    position: fixed;
-    left: 0;
-    right: 0;
-    top:0;
-    bottom: 100vh;
+
+.site-footer {
+    width: 100%;
+    min-height: 10vh;
+    margin-top: auto;
     display: flex;
     justify-content: center;
     align-items: center;
