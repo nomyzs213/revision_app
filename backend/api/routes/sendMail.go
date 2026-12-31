@@ -130,6 +130,25 @@ func verifyUser(context *gin.Context) {
 			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not update verified status"})
 			return
 		}
+
+		_, err = tx.Exec("INSERT INTO module_progres(user_id, module_name) VALUES(?,?)", user.ID, "javascript")
+		if err != nil {
+			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not insert data to module progress"})
+			return
+		}
+
+		_, err = tx.Exec("INSERT INTO module_progres(user_id, module_name) VALUES(?,?)", user.ID, "html")
+		if err != nil {
+			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not insert data to module progress"})
+			return
+		}
+
+		_, err = tx.Exec("INSERT INTO module_progres(user_id, module_name) VALUES(?,?)", user.ID, "css")
+		if err != nil {
+			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not insert data to module progress"})
+			return
+		}
+		
 		if err := tx.Commit(); err != nil {
 			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not commit transaction"})
 			return
