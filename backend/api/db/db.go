@@ -27,21 +27,6 @@ func InitDB() {
 
 func createTables() {
 
-	createTableTestQuestions := `
-		CREATE TABLE IF NOT EXISTS questions (
-			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			question TEXT NOT NULL UNIQUE,
-			answear TEXT NOT NULL UNIQUE,
-			topic TEXT NOT NULL
-		)
-	`
-
-	_, err := DB.Exec(createTableTestQuestions)
-
-	if err != nil {
-		panic(fmt.Errorf("Could not create questions table! \n %v", err))
-	}
-
 	createTableUsers := `
 		CREATE TABLE IF NOT EXISTS users (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -59,6 +44,22 @@ func createTables() {
 
 	if err != nil {
 		panic(fmt.Errorf("Could not create users table! \n %v", err))
+	}
+
+	createTableModuleProgress := `
+		CREATE TABLE IF NOT EXISTS module_progres (
+			id INTEGER PRIMARY KEY AUTOINCREMENT,
+			user_id TEXT NOT NULL,
+			module_name TEXT NOT NULL,
+			completed INT NOT NULL DEFAULT 0,
+			FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+		)	
+	`
+
+	_, err = DB.Exec(createTableModuleProgress)
+
+	if err != nil {
+		panic(fmt.Errorf("Could not create module progress table! \n %v", err))
 	}
 
 	createTableSessions := `
