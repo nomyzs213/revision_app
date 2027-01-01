@@ -1,9 +1,8 @@
-PUT http://localhost:8080/api.com/updateadmin/1
-Authorization: 
+PUT http://localhost:8080/api.com/updateadmin/4
+Authorization:
 Content-Type: application/json
 
 {
-    "username":"helloworld",
-    "password":"123456",
-    "email":"test123@gmail.com"
+  "email":"test123@gmail.com",
+  "password":"123456"
 }

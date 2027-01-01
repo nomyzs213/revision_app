@@ -1,0 +1,8 @@
+PUT http://localhost:8080/api.com/updateModuleProgress
+Authorization:
+Content-Type: application/json
+
+{
+    "module": "html",
+    "progress": 50
+}

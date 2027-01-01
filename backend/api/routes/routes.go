@@ -16,8 +16,10 @@ func ChechForRoutes(server *gin.Engine) {
 	authenticated := server.Group("/")
 	authenticated.Use(middlewares.Authenticate)
 
-	authenticated.DELETE("api.com/delete", deleteaccount)
+	authenticated.DELETE("api.com/delete", deleteAccount)
 	authenticated.DELETE("api.com/logout", logout)
+	authenticated.PUT("api.com/updateModuleProgress", updateProgress)
+	authenticated.GET("api.com/getModuleProgress", getProgress)
 
 	authenticatedAdmin := server.Group("/")
 	authenticatedAdmin.Use(middlewares.AuthenticateAdmin)

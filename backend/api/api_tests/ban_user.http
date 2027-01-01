@@ -1,2 +1,2 @@
 PUT http://localhost:8080/api.com/ban/3
-Authorization: 
+Authorization:

@@ -1,7 +1,8 @@
 GET http://localhost:8080/api.com/searchUsers
-Authorization: 
+Authorization:
+Content-Type: application/json
 
 {
-    "searchVal":"username",
-    "value":"test"
+    "searchVal":"email",
+    "value":"@gmail.com"
 }

@@ -3,7 +3,7 @@ Content-Type: application/json
 
 {
     "email": "@gmail.com",
-    "code": "AAAAAAAAA",
+    "code": "AAAAAAAA",
     "actionType": "REGISTER"
 
 }

@@ -1,4 +1,2 @@
-PUT http://localhost:8080/api.com/permban/2
-Authorization: 
-
-
+PUT http://localhost:8080/api.com/permban/1
+Authorization:

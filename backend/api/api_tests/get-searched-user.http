@@ -2,6 +2,6 @@ GET http://localhost:8080/api.com/searchUser
 Authorization:
 
 {
-    "searchVal":"username",
-    "value":"test"
+    "searchVal":"email",
+    "value":"@gmail.com"
 }

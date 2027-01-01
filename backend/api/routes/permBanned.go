@@ -24,16 +24,16 @@ func permBanUser(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not update db"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "IP and the user has been permbanned succesfully"})
+	context.JSON(http.StatusOK, gin.H{"message": "IP and the user has been perma banned successfully"})
 }
 
 func getPermBannedIPs(context *gin.Context) {
 	Permbanned, err := models.GetPermBannedIPs()
 	if err != nil {
-		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not get permbanned IP's"})
+		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not get perma banned IP's"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Succesfully got permbanned IP's", "permbanned": Permbanned})
+	context.JSON(http.StatusOK, gin.H{"message": "Successfully got perma banned IP's", "perma banned": Permbanned})
 }
 
 func revokeBan(context *gin.Context) {
@@ -47,7 +47,7 @@ func revokeBan(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not revoke ban"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Ban revoked Succefully"})
+	context.JSON(http.StatusOK, gin.H{"message": "Ban revoked Successfully"})
 }
 
 func revokePermBan(context *gin.Context) {
@@ -59,8 +59,8 @@ func revokePermBan(context *gin.Context) {
 	}
 	err = models.RevokePermBanIP(PermBan.IP)
 	if err != nil {
-		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not revoke permban"})
+		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not revoke perma ban"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Permban revoked Succefully"})
+	context.JSON(http.StatusOK, gin.H{"message": "Perma ban revoked Successfully"})
 }

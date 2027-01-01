@@ -18,8 +18,8 @@ func InitDB() {
 	if err != nil {
 		panic(fmt.Errorf("Could not initiate database!\n %v", err))
 	}
-	DB.SetMaxOpenConns(20)
-	DB.SetMaxIdleConns(10)
+	DB.SetMaxOpenConns(1)
+	DB.SetMaxIdleConns(1)
 
 	createTables()
 
@@ -30,7 +30,6 @@ func createTables() {
 	createTableUsers := `
 		CREATE TABLE IF NOT EXISTS users (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			username TEXT NOT NULL UNIQUE,
 			email TEXT NOT NULL UNIQUE,
 			verified INTEGER NOT NULL DEFAULT 0,
 			password TEXT NOT NULL,
@@ -40,18 +39,18 @@ func createTables() {
 		)
 	`
 
-	_, err = DB.Exec(createTableUsers)
+	_, err := DB.Exec(createTableUsers)
 
 	if err != nil {
 		panic(fmt.Errorf("Could not create users table! \n %v", err))
 	}
 
 	createTableModuleProgress := `
-		CREATE TABLE IF NOT EXISTS module_progres (
+		CREATE TABLE IF NOT EXISTS module_progress (
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
 			user_id TEXT NOT NULL,
 			module_name TEXT NOT NULL,
-			completed INT NOT NULL DEFAULT 0,
+			progress INT NOT NULL DEFAULT 0,
 			FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 		)	
 	`
@@ -81,7 +80,7 @@ func createTables() {
 	createTableScores := `
 		CREATE TABLE IF NOT EXISTS scores(
 			id INTEGER PRIMARY KEY AUTOINCREMENT,
-			username TEXT NOT NULL REFERENCES users(username) ON DELETE CASCADE,
+			email TEXT NOT NULL REFERENCES users(email) ON DELETE CASCADE,
 			score INTEGER NOT NULL,
 			date TEXT NOT NULL
 

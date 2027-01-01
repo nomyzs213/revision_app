@@ -15,7 +15,6 @@ import (
 
 type UserLogin struct {
 	ID       int64
-	Username string `binding:"required"`
 	Email    string `binding:"required"`
 	Password string `binding:"required"`
 	verified int
@@ -26,8 +25,7 @@ type UserLogin struct {
 
 type User struct {
 	ID              int64
-	Username        string `binding:"required"`
-	Email           string
+	Email           string `binding:"required"`
 	Password        string `binding:"required"`
 	Passreset_token string `json:"token"`
 	verified        int
@@ -43,7 +41,7 @@ type Data struct {
 }
 
 func (u *UserLogin) RegisterUser(context *gin.Context) error {
-	query := "INSERT INTO users (username, email, password, date) VALUES (?,?,?,?)"
+	query := "INSERT INTO users (email, password, date) VALUES (?,?,?)"
 	stmt, err := db.DB.Prepare(query)
 	if err != nil {
 		return err
@@ -54,7 +52,7 @@ func (u *UserLogin) RegisterUser(context *gin.Context) error {
 		return err
 	}
 
-	result, err := stmt.Exec(u.Username, u.Email, hash, time.Now())
+	result, err := stmt.Exec(u.Email, hash, time.Now())
 	if err != nil {
 		return err
 	}
@@ -90,11 +88,11 @@ func (u *UserLogin) RegisterUser(context *gin.Context) error {
 
 }
 
-func CheckLogIn(username, password, IP string) (string, error) {
-	query := "SELECT id, password FROM users WHERE username=?"
+func CheckLogIn(email, password, IP string) (string, error) {
+	query := "SELECT id, password FROM users WHERE email=?"
 	var hash string
 	var id int
-	row := db.DB.QueryRow(query, username)
+	row := db.DB.QueryRow(query, email)
 	err := row.Scan(&id, &hash)
 	if err != nil {
 		return "", errors.New("Invalid Credentials")
@@ -152,7 +150,6 @@ func GetUserBy(searchVal string, value any) (*User, error) {
 
 	allowed := map[string]bool{
 		"id":       true,
-		"username": true,
 		"email":    true,
 		"verified": true,
 		"date":     true,
@@ -164,13 +161,13 @@ func GetUserBy(searchVal string, value any) (*User, error) {
 	}
 
 	query := fmt.Sprintf(
-		`SELECT id, username, email, verified, date, isadmin, isbanned, sessions.ip FROM users 
+		`SELECT id, email, verified, date, isadmin, isbanned, sessions.ip FROM users 
 		INNER JOIN sessions ON sessions.user_id=users.id
 		WHERE %v = ?`,
 		searchVal,
 	)
 	row := db.DB.QueryRow(query, value)
-	err := row.Scan(&u.ID, &u.Username, &u.Email, &u.verified, &u.date, &u.IsAdmin, &u.IsBanned, &u.IP)
+	err := row.Scan(&u.ID, &u.Email, &u.verified, &u.date, &u.IsAdmin, &u.IsBanned, &u.IP)
 	if err != nil {
 		return nil, err
 	}
@@ -182,7 +179,6 @@ func GetUsersBy(searchVal string, value any) ([]*User, error) {
 
 	allowed := map[string]bool{
 		"id":       true,
-		"username": true,
 		"email":    true,
 		"verified": true,
 		"date":     true,
@@ -194,7 +190,7 @@ func GetUsersBy(searchVal string, value any) ([]*User, error) {
 	}
 
 	query := fmt.Sprintf(
-		`SELECT id, username, email, verified, date, isadmin, isbanned, sessions.ip FROM users 
+		`SELECT id, email, verified, date, isadmin, isbanned, sessions.ip FROM users 
 		INNER JOIN sessions ON sessions.user_id=users.id
 		WHERE %v LIKE ?`,
 		searchVal,
@@ -206,7 +202,7 @@ func GetUsersBy(searchVal string, value any) ([]*User, error) {
 	defer rows.Close()
 	for rows.Next() {
 		var u User
-		err := rows.Scan(&u.ID, &u.Username, &u.Email, &u.verified, &u.date, &u.IsAdmin, &u.IsBanned, &u.IP)
+		err := rows.Scan(&u.ID, &u.Email, &u.verified, &u.date, &u.IsAdmin, &u.IsBanned, &u.IP)
 		if err != nil {
 			return nil, err
 		}
@@ -223,12 +219,12 @@ func (UpdatedUser *User) UpdateUserPassword(email, token string) error {
 	if !isValid {
 		return errors.New("Code is invalid")
 	}
-	query := "UPDATE users SET username=?, password=? WHERE email = ?"
+	query := "UPDATE users SET email=?, password=? WHERE email = ?"
 	hash, err := utils.HashPassword(UpdatedUser.Password)
 	if err != nil {
 		return err
 	}
-	_, err = db.DB.Exec(query, UpdatedUser.Username, hash, email)
+	_, err = db.DB.Exec(query, email, hash, email)
 	if err != nil {
 		return err
 	}
@@ -272,12 +268,12 @@ func AdminDeleteUser(id int64) error {
 }
 
 func (UpdatedUser *UserLogin) AdminUpdateUserData(id int64) error {
-	query := "UPDATE users SET username=?, password=?, email=? WHERE id = ?"
+	query := "UPDATE users SET email=?,  password=?  WHERE id = ?"
 	hash, err := utils.HashPassword(UpdatedUser.Password)
 	if err != nil {
 		return err
 	}
-	_, err = db.DB.Exec(query, UpdatedUser.Username, hash, UpdatedUser.Email, id)
+	_, err = db.DB.Exec(query, UpdatedUser.Email, hash, id)
 	if err != nil {
 		return err
 	}

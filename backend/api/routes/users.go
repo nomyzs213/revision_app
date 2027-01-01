@@ -32,7 +32,7 @@ func createUser(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not send mail"})
 		return
 	}
-	context.JSON(http.StatusCreated, gin.H{"message": "Accont created, check your mailbox for veryfication email"})
+	context.JSON(http.StatusCreated, gin.H{"message": "Account created, check your mailbox for verification email"})
 
 }
 
@@ -49,12 +49,12 @@ func loginUser(context *gin.Context) {
 		return
 	}
 	user.IP = context.ClientIP()
-	sid, err := models.CheckLogIn(user.Username, user.Password, user.IP)
+	sid, err := models.CheckLogIn(user.Email, user.Password, user.IP)
 	if err != nil {
-		context.JSON(http.StatusUnauthorized, gin.H{"message": "Wrong username or Password!"})
+		context.JSON(http.StatusUnauthorized, gin.H{"message": "Wrong email or Password!"})
 		return
 	}
-	userData, err := models.GetUserBy("username", user.Username)
+	userData, err := models.GetUserBy("email", user.Email)
 	if err != nil {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not read rest user data!"})
 		return
@@ -82,17 +82,17 @@ func updateUser(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not update user data"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Updating user data Succed"})
+	context.JSON(http.StatusOK, gin.H{"message": "Updating user data Succeed"})
 }
 
-func deleteaccount(context *gin.Context) {
+func deleteAccount(context *gin.Context) {
 	userId := context.GetInt64("userId")
 	err := models.DeleteUser(userId)
 	if err != nil {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not delete user"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Account deleted Succesfully"})
+	context.JSON(http.StatusOK, gin.H{"message": "Account deleted successfully"})
 
 }
 
@@ -109,7 +109,7 @@ func getUserData(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Couldn't get searched user data"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Data fetch succesfull", "data": user})
+	context.JSON(http.StatusOK, gin.H{"message": "Data fetch successful", "data": user})
 }
 
 func getUsersData(context *gin.Context) {
@@ -125,7 +125,7 @@ func getUsersData(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Couldn't get searched users data"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Data fetch succesfull", "data": users})
+	context.JSON(http.StatusOK, gin.H{"message": "Data fetch successful", "data": users})
 }
 
 func banUser(context *gin.Context) {
@@ -144,7 +144,7 @@ func banUser(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not ban user"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Succesfully banned user"})
+	context.JSON(http.StatusOK, gin.H{"message": "Successfully banned user"})
 
 }
 
@@ -164,7 +164,7 @@ func adminDeleteUser(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not delete user"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Succesfully deleted user"})
+	context.JSON(http.StatusOK, gin.H{"message": "Successfully deleted user"})
 }
 
 func adminUpdateUserData(context *gin.Context) {
@@ -180,12 +180,16 @@ func adminUpdateUserData(context *gin.Context) {
 	}
 	var user models.UserLogin
 	err = context.ShouldBindJSON(&user)
-	user.AdminUpdateUserData(id)
+	if err != nil {
+		context.JSON(http.StatusBadRequest, gin.H{"message": "Wrong Params!"})
+	}
+
+	err = user.AdminUpdateUserData(id)
 	if err != nil {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not update user data"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Updating user data succesfull"})
+	context.JSON(http.StatusOK, gin.H{"message": "Updating user data successfully"})
 
 }
 
@@ -196,6 +200,6 @@ func logout(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not log out", "err": err.Error()})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Succesfully logged out"})
+	context.JSON(http.StatusOK, gin.H{"message": "Successfully logged out"})
 
 }

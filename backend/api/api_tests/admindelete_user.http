@@ -1,2 +1,2 @@
-DELETE http://localhost:8080/api.com/deleteuser/5
+DELETE http://localhost:8080/api.com/deleteuser/2
 Authorization:

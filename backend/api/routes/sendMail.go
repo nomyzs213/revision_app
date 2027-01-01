@@ -131,29 +131,29 @@ func verifyUser(context *gin.Context) {
 			return
 		}
 
-		_, err = tx.Exec("INSERT INTO module_progres(user_id, module_name) VALUES(?,?)", user.ID, "javascript")
+		_, err = tx.Exec("INSERT INTO module_progress(user_id, module_name) VALUES(?,?)", user.ID, "javascript")
 		if err != nil {
 			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not insert data to module progress"})
 			return
 		}
 
-		_, err = tx.Exec("INSERT INTO module_progres(user_id, module_name) VALUES(?,?)", user.ID, "html")
+		_, err = tx.Exec("INSERT INTO module_progress(user_id, module_name) VALUES(?,?)", user.ID, "html")
 		if err != nil {
 			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not insert data to module progress"})
 			return
 		}
 
-		_, err = tx.Exec("INSERT INTO module_progres(user_id, module_name) VALUES(?,?)", user.ID, "css")
+		_, err = tx.Exec("INSERT INTO module_progress(user_id, module_name) VALUES(?,?)", user.ID, "css")
 		if err != nil {
 			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not insert data to module progress"})
 			return
 		}
-		
+
 		if err := tx.Commit(); err != nil {
 			context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not commit transaction"})
 			return
 		}
-		context.JSON(http.StatusOK, gin.H{"message": "Account verified succesfully!", "token": token})
+		context.JSON(http.StatusOK, gin.H{"message": "Account verified successfully!", "token": token})
 
 	} else if !success {
 		if err := tx.Commit(); err != nil {
@@ -195,6 +195,6 @@ func resendVerificationCode(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"message": "Could not resend verification email"})
 		return
 	}
-	context.JSON(http.StatusOK, gin.H{"message": "Succesfully resend verification email"})
+	context.JSON(http.StatusOK, gin.H{"message": "Successfully resend verification email"})
 
 }

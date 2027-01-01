@@ -1,0 +1,7 @@
+GET localhost:8080/api.com/getModuleProgress
+Authorization:
+Content-Type: application/json
+
+{
+    "module": "html"
+}
