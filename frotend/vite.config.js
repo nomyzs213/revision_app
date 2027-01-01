@@ -12,7 +12,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: "http://127.0.0.1:8080",
+        target: "http://127.0.0.1:8081",
         changeOrigin: true,
         secure: false
       }
@@ -27,7 +27,9 @@ export default defineConfig({
         dashboard: resolve(__dirname, 'pages/dashboard.html'),
         account: resolve(__dirname, 'pages/account.html'),
         choose_module: resolve(__dirname, 'pages/choose_module.html'),
-        test_form: resolve(__dirname, 'pages/test_form.html')
+        test_form: resolve(__dirname, 'pages/test_form.html'),
+        test: resolve(__dirname, 'pages/test.html'),
+        test_result: resolve(__dirname, 'pages/test_result.html')
       },
     },
   },

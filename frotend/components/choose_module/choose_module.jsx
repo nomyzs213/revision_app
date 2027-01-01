@@ -16,10 +16,6 @@ const ChooseModule = () => {
     useLoginStatus(setIsLoadingStatus,setLoggedIn);
     useRedirectUser(setIsLoadingRedirect, loggedIn);
 
-    const loadModule = async (m) => {
-        window.location.replace(`/api/load_module?module=${m.name}`;) // tymczasowo to jest do poprawny
-    }
-
     return (
         <>
             {!isLoadingStatus && !isLoadingRedirect && <TopMenu loggedIn={loggedIn}/>}
@@ -27,7 +23,7 @@ const ChooseModule = () => {
             {!isLoadingStatus && !isLoadingRedirect && <main>
                     <h1>Wybierz modół</h1>
                     <div className={"modules-container"}>
-                        {modules.map(m => <Module module={m}/>)}
+                        { ["html" , "css" , "js"].map(name => <Module name={name}/>) }
                     </div>
             </main>}
 
@@ -37,13 +33,11 @@ const ChooseModule = () => {
 
 }
 
-
-const Module = ({module , selectModule}) => {
+const Module = ({name}) => {
     return (
-        <section >
-            <img src={module.img} alt="module img"/>
-            <h2>{module.name}</h2>
-        </section>
+        <div className={"module-container"} onClick={() => window.location.replace(`/pages/module.html?name=${name}`)}>
+            <p>{name.toUpperCase()}</p>
+        </div>
     )
 }
 

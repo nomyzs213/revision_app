@@ -28,12 +28,16 @@ main{
     width: 20vw;
     height: 85vh;
     padding: 15px;
-    overflow: hidden;
+    overflow-y: scroll;
     border-radius: 20px;
     background-color: #FFFFFF;
     margin-right: 2vw;
 
 }
+
+/*.lesson-progress-bar::-webkit-scrollbar-track{*/
+/*    background-color: transparent;*/
+/*}*/
 
 .lesson-container{
     overflow-y: auto;
@@ -65,4 +69,11 @@ main{
         font-size: 1.4rem;
         gap: 5vh;
     }
+}
+
+.not-completed-lesson{
+    color: red;
+}
+.completed-lesson{
+    color: green;
 }
