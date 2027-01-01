@@ -32,13 +32,13 @@ export const useLoginStatus = (setIsLoading, setLoginStatus) => {
 
 
 export const useRedirectUser = (setIsLoading, loggedIn) => {
-    if(setIsLoading === null) return;
-
-    const loggedInSet = ["login.html", "register.html"];
-    const loggedOutSet = ["account.html" , "admin.html" , "choose_module.html", "dashboard.html" , "module.html" , "test.html"];
-
-    const page = window.location.pathname.split('/').pop();
     useEffect(() => {
+        if(setIsLoading === null) return;
+
+        const page = window.location.pathname.split('/').pop();
+        const loggedInSet = ["login.html", "register.html"];
+        const loggedOutSet = ["account.html" , "admin.html" , "choose_module.html", "dashboard.html" , "module.html" , "test.html"];
+
         const check = async () => {
             if(loggedIn && loggedInSet.includes(page)){
                 window.location.replace("/pages/dashboard.html");

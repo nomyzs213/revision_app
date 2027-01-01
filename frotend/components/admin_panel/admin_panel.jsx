@@ -2,53 +2,85 @@ import TopMenu from "../general_components/top_menu/top_menu.jsx";
 import Footer from "../general_components/footer/footer.jsx";
 import { useState } from "react";
 import "./admin_panel.css";
+import "../../global_styles.css";
 
-const initialUsers = [
-  {
-    id: 1,
-    name: "Jan Kowalski",
-    email: "jan@example.com",
-    role: "Użytkownik",
-    banned: false,
-  },
-  {
-    id: 2,
-    name: "Anna Nowak",
-    email: "anna@example.com",
-    role: "Admin",
-    banned: false,
-  },
-  {
-    id: 3,
-    name: "Piotr Wiśniewski",
-    email: "piotr@example.com",
-    role: "Użytkownik",
-    banned: false,
-  },
-];
 
 const AdminPanel = () => {
-  const [users, setUsers] = useState(initialUsers);
+    const [users, setUsers] = useState(null);
 
-  const banUser = (userId) => {
-    setUsers((currentUsers) =>
-      currentUsers.map((user) =>
-        user.id === userId ? { ...user, banned: !user.banned } : user,
-      ),
-    );
-  };
+    const permbanUser = async (user) => {
+      try{
+        const response = await fetch("/api/permban-user", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            id: user['ID']
+          })
+        });
 
-  const deleteUser = (user) => {
-    const shouldDelete = window.confirm(
-      `Czy na pewno chcesz usunąć konto użytkownika ${user.name}?`,
-    );
+        if(!response.ok){
+          alert("problem z wykonaniem akcji.Spróbój ponownie później");
+          return;
+        }
 
-    if (shouldDelete) {
-      setUsers((currentUsers) =>
-        currentUsers.filter((currentUser) => currentUser.id !== user.id),
-      );
+        let newUser = user;
+        newUser["isBanned"] = true;
+        setUsers(prevState => prevState.replace(user, newUser));
+      }
+      catch{
+        window.location.replace("/pages/errors/500.html");
+      }
     }
-  };
+
+    const deleteUser = async (user) => {
+      try{
+        const response = await fetch("/api/delete-user", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            id: user['ID']
+          })
+        });
+
+        if(!response.ok){
+          alert("problem z wykonaniem akcji.Spróbój ponownie później");
+          return;
+        }
+        setUsers(prevState => prevState.filter(u => u !== user));
+      }
+      catch{
+        window.location.replace("/pages/errors/500.html");
+      }
+    }
+
+  const revokeBan = async (user) => {
+    try{
+      const response = await fetch("/api/revoke-ban", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          id: user['ID']
+        })
+      });
+
+      if(!response.ok){
+        alert("problem z wykonaniem akcji.Spróbój ponownie później");
+      }
+
+      let newUser = user;
+      newUser["IsBanned"] = false;
+      setUsers(prevState => prevState.replace(user, newUser));
+    }
+    catch{
+      window.location.replace("/pages/errors/500.html");
+    }
+  }
 
   return (
     <>
@@ -64,27 +96,33 @@ const AdminPanel = () => {
               <th>Email</th>
               <th>Rola</th>
               <th>Status konta</th>
+              <th>IP</th>
               <th>Akcje</th>
             </tr>
           </thead>
           <tbody>
-            {users.map((user) => (
+            {[users].map((user) => (
               <tr key={user.id}>
-                <td>{user.id}</td>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                <td>{user.role}</td>
-                <td className={user.banned ? "banned-status" : "active-status"}>
+                <td>{user["ID"]}</td>
+                <td>{user["Username"]}</td>
+                <td>{user["Email"]}</td>
+                <td>{user["IsAdmin"] === 1 ? "admin" : "normalny"}</td>
+                <td className={Boolean(user['IsBanned']) ? "banned-status" : "active-status"}>
                   {user.banned ? "Zbanowany" : "Aktywny"}
+                </td>
+                <td>
+                  {user["IP"]}
                 </td>
                 <td>
                   <div className="user-actions">
                     <button
                       className="ban-button"
                       type="button"
-                      onClick={() => banUser(user.id)}
+                      onClick={() =>{
+                        Boolean(user['IsBanned']) ? revokeBan(user) : permbanUser(user)
+                      }}
                     >
-                      {user.banned ? "Odbanuj" : "Zbanuj"}
+                      {Boolean(user['IsBanned']) ? "Odbanuj" : "Zbanuj"}
                     </button>
                     <button
                       className="delete-button"
