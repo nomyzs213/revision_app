@@ -1,0 +1,40 @@
+h1{
+    font-size: 3rem;
+}
+
+main{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4vh;
+}
+
+body::-webkit-scrollbar{
+    overflow: hidden;
+    display: none;
+    -webkit-appearance: none;
+}
+div{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2vw;
+}
+
+.redirect-btn{
+    font-size: 1rem;
+}
+
+p{
+    font-size: 1.75rem;
+}
+.test-passed{
+    color: green;
+}
+
+.test-failed{
+    color: red;
+}
+

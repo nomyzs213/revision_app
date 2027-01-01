@@ -6,7 +6,7 @@ function useLatestLesson(setLatestLesson){
         const load = async () => {
             const response = await fetch("/api/get_latest_lesson");
 
-            if(response.status !== 200){
+            if(!response.ok){
                 console.log("problem with downloading progress \n");
                 const err = await response.json();
                 console.log(err.message);
@@ -28,7 +28,7 @@ function useModulesProgress(setModuleProgress){
         const load = async () => {
             const response = await fetch("/api/get_latest_progress");
 
-            if(response.status !== 200){
+            if(!response.ok){
                 console.log("problem with downloading progress \n");
                 const err = await response.json();
                 console.log(err.message);
