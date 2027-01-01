@@ -5,13 +5,26 @@ import "../../global_styles.css";
 import "./choose_test.css";
 
 const ChooseTest = () => {
-  const [testType, setTestType] = useState("HTML");
+  const [testType, setTestType] = useState("html");
   const [questionCount, setQuestionCount] = useState(15);
   const [timed, setTimed] = useState(false);
   const [timeLimit, setTimeLimit] = useState("30");
 
+
+  const redirectToTest = (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams({
+      questionsAmount: questionCount,
+      timeLimit: timed ? timeLimit : false,
+      moduleName: testType
+    });
+
+    window.location.href=`/pages/test.html?${params.toString()}`;
+    // console.log(params.toString());
+  }
+
   return (
-    <>
+  <>
       <TopMenu />
       <main className="choose-test">
         <h1>Wybierz test</h1>
@@ -19,11 +32,11 @@ const ChooseTest = () => {
           Ustaw zakres i rozpocznij sprawdzian.
         </p>
 
-        <form action="#" method="get">
+        <form>
           <fieldset>
             <legend>Zakres testu</legend>
             <div className="test-options">
-              {["HTML", "CSS", "JavaScript"].map((type) => (
+              {["html", "css", "js"].map((type) => (
                 <label
                   className={`test-option ${testType === type ? "selected" : ""}`}
                   key={type}
@@ -33,7 +46,7 @@ const ChooseTest = () => {
                     name="type"
                     value={type}
                     checked={testType === type}
-                    onChange={() => setTestType(type)}
+                    onChange={() => {setTestType(type); }}
                   />
                   <span>{type}</span>
                 </label>
@@ -94,8 +107,8 @@ const ChooseTest = () => {
                 <input
                   type="number"
                   name="minutes"
-                  min="1"
-                  max="240"
+                  min={10}
+                  max={240}
                   value={timeLimit}
                   onChange={(event) => setTimeLimit(event.target.value)}
                   required
@@ -104,7 +117,7 @@ const ChooseTest = () => {
             )}
           </fieldset>
 
-          <button className="start-test" type="submit">
+          <button className="start-test" type="submit" onClick={(e) => redirectToTest(e)}>
             Rozpocznij test
           </button>
         </form>

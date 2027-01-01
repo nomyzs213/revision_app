@@ -5,7 +5,8 @@ import dotenv from "dotenv";
 import session from "express-session";
 
 import sessionRouter from  "./routes/session.js";
-
+import testRouter from "./routes/test_routes.js";
+import moduleRouter from "./routes/module_route.js";
 const app = express();
 dotenv.config({path: "./.env"});
 
@@ -30,8 +31,10 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded());
 app.use(cookieParser());
-app.use(sessionRouter)
+app.use(sessionRouter);
+app.use(testRouter);
+app.use(moduleRouter);
 
-app.listen(process.env.EXPRESS_PORT, process.env.HOST, () => {
+app.listen(Number(process.env.EXPRESS_PORT), process.env.HOST, () => {
     console.log(`serwer wlaczony na porcie ${process.env.EXPRESS_PORT}`)
 });
