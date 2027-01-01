@@ -22,8 +22,6 @@ func main() {
 	utils.StartUnverifiedUsersGarbagerCollector()
 	utils.StartSessionsGarbageCollector()
 
-	create_admin()
-
 	server := gin.Default()
 
 	server.SetTrustedProxies(nil)
